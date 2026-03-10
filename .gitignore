@@ -1,0 +1,23 @@
+# Godot-specific ignores
+.godot/
+!res://.godot/uid_cache.bin
+*.translation
+
+# Imported resources (auto-generated)
+*.import
+
+# Build and Export folders
+build/
+export/
+bin/
+
+# OS/Editor specific
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mono/C# specific (if used in the future)
+/.mono/
+/data_*/
+mono_crash.*.json

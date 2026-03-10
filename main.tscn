@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cx6r022w5w"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="GameUI" type="CanvasLayer" parent="."]
+
+[node name="CombatHUD" type="Control" parent="GameUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InitiativeTracker" type="Panel" parent="GameUI/CombatHUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="HBoxOrder" type="HBoxContainer" parent="GameUI/CombatHUD/InitiativeTracker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ActionBar" type="Panel" parent="GameUI/CombatHUD"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxActions" type="HBoxContainer" parent="GameUI/CombatHUD/ActionBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -30.0
+offset_right = 200.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnAttack" type="Button" parent="GameUI/CombatHUD/ActionBar/HBoxActions"]
+layout_mode = 2
+text = "Attack (Action)"
+
+[node name="BtnMove" type="Button" parent="GameUI/CombatHUD/ActionBar/HBoxActions"]
+layout_mode = 2
+text = "Move"
+
+[node name="BtnDash" type="Button" parent="GameUI/CombatHUD/ActionBar/HBoxActions"]
+layout_mode = 2
+text = "Dash (Action)"
+
+[node name="BtnEndTurn" type="Button" parent="GameUI/CombatHUD/ActionBar/HBoxActions"]
+layout_mode = 2
+text = "End Turn"
+
+[node name="StatusInfo" type="Label" parent="GameUI/CombatHUD/ActionBar"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = -11.5
+offset_right = 200.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "HP: 10/10 | Mov: 30ft"
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="IsometricCamera" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 10, 10, 10)
+projection = 1
+current = true
+size = 15.0
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="MapGenerator" type="Node3D" parent="."]
+
+[node name="CombatSystem" type="Node" parent="."]
